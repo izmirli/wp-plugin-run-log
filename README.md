@@ -87,9 +87,9 @@ npm run test:php
 #### 3. Run E2E Playwright Tests Individually
 If your `wp-env` containers are active and you want to execute just the Playwright browser tests:
 ```bash
-.venv\Scripts\pytest tests/e2e --base-url http://localhost:8889
+.venv\Scripts\python -m pytest tests/e2e --base-url http://localhost:8889
 ```
-*(Use `.venv/bin/pytest` on macOS/Linux)*
+*(Use `.venv/bin/python -m pytest` on macOS/Linux)*
 
 ## Contents
 

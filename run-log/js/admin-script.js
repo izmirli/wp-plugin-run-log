@@ -15,10 +15,10 @@
 	/**
 	 * Admin-facing JavaScript source.
 	 */
-	$( document ).ready(function() {
+	$( function() {
 		// Handle the embed external resource display
 		embed_external_display();  // initial
-		$( 'input[type=radio][name=oirl-mb-embed-external]' ).change( embed_external_display );
+		$( 'input[type=radio][name=oirl-mb-embed-external]' ).on( 'change', embed_external_display );
 
     $( '.oirl *' ).tooltip({
       track: true

@@ -40,9 +40,9 @@ try {
 
   // 3. Run E2E Playwright tests
   console.log('\n--- Running E2E Playwright Tests ---');
-  // Use .venv\Scripts\pytest on Windows, .venv/bin/pytest on others
-  const pytestCmd = process.platform === 'win32' ? '.venv\\Scripts\\pytest' : '.venv/bin/pytest';
-  const e2eSuccess = runCommand(pytestCmd, ['tests/e2e', '--base-url', 'http://localhost:8889']);
+  // Use .venv\Scripts\python -m pytest on Windows, .venv/bin/python -m pytest on others
+  const pythonCmd = process.platform === 'win32' ? '.venv\\Scripts\\python' : '.venv/bin/python';
+  const e2eSuccess = runCommand(pythonCmd, ['-m', 'pytest', 'tests/e2e', '--base-url', 'http://localhost:8889']);
   if (!e2eSuccess) {
     testsPassed = false;
   }
