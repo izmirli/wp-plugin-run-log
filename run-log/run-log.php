@@ -11,7 +11,7 @@
  * Plugin Name: Run Log
  * Plugin URI: https://izmirli.org/run-log/
  * Description: Adds running diary capabilities - log your sport activities with custom post type, custom fields and new taxonomies.
- * Version: 1.7.13
+ * Version: 1.7.14
  * Author: Oren Izmirli
  * Author URI: https://profiles.wordpress.org/izem
  * Text Domain: run-log
@@ -410,9 +410,9 @@ function oirl_admin_scripts( $hook ) {
 	if ( 'post-new.php' !== $hook && $oirl_manage_options_hook !== $hook && 'post.php' !== $hook ) {
 		return;
 	}
-	wp_enqueue_script( 'oirl-admin-script', plugin_dir_url( __FILE__ ) . '/js/admin-script.js', array( 'jquery', 'jquery-ui-tooltip' ), '1.0.1', true );
+	wp_enqueue_script( 'oirl-admin-script', plugin_dir_url( __FILE__ ) . 'js/admin-script.js', array( 'jquery', 'jquery-ui-tooltip' ), '1.0.2', true );
 	$css_file_name = 'run-log' . (is_rtl() ? '-rtl' : '') . '.css';
-	wp_enqueue_style( 'oirl-css', plugin_dir_url( __FILE__ ) . "/$css_file_name", null, '1.7.9' );
+	wp_enqueue_style( 'oirl-css', plugin_dir_url( __FILE__ ) . $css_file_name, null, '1.7.9' );
 }
 add_action( 'admin_enqueue_scripts', 'oirl_admin_scripts' );
 
@@ -426,7 +426,7 @@ add_action( 'admin_enqueue_scripts', 'oirl_admin_scripts' );
  */
 function oirl_save_run_log_meta_boxes( $post_id, $post ) {
 	// Check nonce for anti-CSRF.
-	$oirl_mb_nonce = filter_input( INPUT_POST, 'run-log-meta-box-nonce', FILTER_SANITIZE_STRING );
+	$oirl_mb_nonce = isset( $_POST['run-log-meta-box-nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['run-log-meta-box-nonce'] ) ) : null;
 	if ( ! isset( $oirl_mb_nonce ) || ! wp_verify_nonce( $oirl_mb_nonce, basename( __FILE__ ) ) ) {
 		return $post_id;
 	}
@@ -904,6 +904,7 @@ WHERE `meta_key`=%s $period_where
 			",
 		$qry_value_parameters ) );
 		array_shift( $qry_value_parameters );
+		$distance_total = floatval( $distance_total );
 		$distance_total = ( 'mi' === $distance_unit ? iorl_distance_converter( $distance_total, 'K2M' ) : $distance_total );
 		$distance_total = sprintf( '%.1f', $distance_total );
 
@@ -952,6 +953,7 @@ WHERE `meta_key`=%s $period_where
 		) );
 		// Remove 'oirl-mb-duration' from $qry_value_parameters for next queries if any.
 		array_shift( $qry_value_parameters );
+		$duration_total = floatval( $duration_total );
 		$duration_sec = round( ( $duration_total - floor( $duration_total ) ) * 60 );
 		$duration_hour = floor( $duration_total / 60 );
 		$duration_min = floor( $duration_total ) - ($duration_hour * 60);
@@ -1005,8 +1007,9 @@ WHERE `meta_key`=%s $period_where
 		) );
 		array_shift( $qry_value_parameters );
 		// Conversion to feet if needed?
+		$elevation_total = floatval( $elevation_total );
 		$elevation_total = ( 'mi' === $distance_unit ? iorl_distance_converter( $elevation_total, 'M2F' ) : $elevation_total );
-		$elevation_total = round( $elevation_total );
+		$elevation_total = (string) round( $elevation_total );
 		$output .= '<div class="oirl-data"><div class="oirl-data-desc">' . esc_html__( 'Total elevation', 'run-log' );
 		if ( $atts['year'] ) {
 			if ( $atts['month'] ) {
@@ -1042,6 +1045,7 @@ WHERE `meta_key`=%s $period_where
 			$output .= " {$atts['year']}";
 		}
 		$output .= '</div>';
+		$calories_total = (string) intval( $calories_total );
 		foreach ( str_split( $calories_total ) as $cur_char ) {
 			$output .= "<span class=\"oirl-counter\"><span>$cur_char</span></span>";
 		}

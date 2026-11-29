@@ -2,8 +2,8 @@
 Contributors: izem
 Tags: training log, running, sport, run diary, strava, garmin
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.7.13
+Tested up to: 7.2
+Stable tag: 1.7.14
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
 
@@ -147,6 +147,12 @@ Make sure your activity is Public - activity's privacy is set to "Everyone" (the
 8. Widget configuration.
 
 == Changelog ==
+
+= 1.7.14 =
+* Declared compatibility and tested up to WordPress 7.2.
+* Fix: Replaced deprecated jQuery `.change()` shorthand and `.ready()` usage in admin script for jQuery 4 compatibility.
+* Fix: Resolved PHP 8.1+ deprecation notices (`FILTER_SANITIZE_STRING` on post save and `null` values in `[oirl_total]` shortcode aggregations).
+* Fix: Removed duplicate leading slash in admin script and stylesheet enqueue URLs.
 
 = 1.7.13 =
 * Declared compatibility and tested up to WordPress 7.0.
